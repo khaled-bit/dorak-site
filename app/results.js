@@ -31,7 +31,7 @@ function matchCard(m, edit) {
     games
       .map(
         (g) =>
-          '<div class="row"><p>لعبة ' + g.game_no + "</p><b>" + g.score_a + " - " + g.score_b + "</b>" +
+          '<div class="row"><p>جولة ' + g.game_no + "</p><b>" + g.score_a + " - " + g.score_b + "</b>" +
           (edit ? btn(I("x"), "removeGame(" + m.id + "," + g.game_no + ")", "link") : "") + "</div>",
       )
       .join("") +
@@ -39,7 +39,7 @@ function matchCard(m, edit) {
       ? '<form class="row" onsubmit="saveGame(event,' + m.id + "," + (games.length + 1) +
         ')"><input name="a" type="number" min="0" max="999" required aria-label="' + escapeText(m.a_name) +
         '"><input name="b" type="number" min="0" max="999" required aria-label="' + escapeText(m.b_name) +
-        '"><button class="link">سجّل اللعبة ' + I("check") + "</button></form>" +
+        '"><button class="link">سجّل الجولة ' + I("check") + "</button></form>" +
         (levelMatch(m)
           ? '<label for="w' + m.id + '">الفايز</label><select id="w' + m.id + '" onchange="pickWinner(' + m.id + ',this.value)">' +
             [["", "اختار"], ["a", m.a_name], ["b", m.b_name]]
@@ -108,9 +108,9 @@ function matchesScreen() {
     head("نتايج " + escapeText(cup.title), "results") +
     '<div class="row"><h1>' + escapeText(cup.title) + '</h1><span class="tag">' + (done ? "خلصت" : "شغّالة") + "</span></div>" +
     (done
-      ? '<p class="sub">' + (cup.score_mode === "points" ? "الفوز بمجموع النقاط" : "الفوز بعدد الألعاب") + "</p>"
+      ? '<p class="sub">' + (cup.score_mode === "points" ? "الفوز بمجموع النقاط" : "الفوز بعدد الجولات") + "</p>"
       : '<label for="mode">طريقة النتيجة</label><select id="mode" onchange="setMode(this.value)">' +
-        [["games", "عدد الألعاب"], ["points", "مجموع النقاط"]]
+        [["games", "عدد الجولات"], ["points", "مجموع النقاط"]]
           .map(([k, t]) => '<option value="' + k + '"' + ((cup.score_mode ?? "games") === k ? " selected" : "") + ">" + t + "</option>")
           .join("") +
         "</select>") +
@@ -144,7 +144,7 @@ function saveGame(ev, match, no) {
   return syncAction(() => window.cloud.recordGame(match, no, Number(f.a.value), Number(f.b.value)));
 }
 function removeGame(match, no) {
-  if (confirm("تمسح اللعبة دي؟")) return syncAction(() => window.cloud.deleteGame(match, no));
+  if (confirm("تمسح الجولة دي؟")) return syncAction(() => window.cloud.deleteGame(match, no));
 }
 function removeMatch(match) {
   if (confirm("تمسح الماتش ده؟")) return syncAction(() => window.cloud.deleteMatch(match));

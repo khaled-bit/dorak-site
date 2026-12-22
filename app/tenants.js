@@ -1,7 +1,7 @@
 // Super admin: the tenant (café) list and detail, and the activity log (backend/023_admin.sql).
 // Cafés are free (025_free_share.sql); money is the share of paid entries, in share.js.
 // Uses cafeMeta, adminSave, demoPlatform (platform.js) and the share helpers (share.js).
-const adminPages = ["platform", "tenant", "share", "adminlog"];
+const adminPages = ["platform", "tenant", "share", "adminlog", "collect"];
 let tenant = 0;
 const stamp = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {
   timeZone: "Africa/Cairo",
@@ -37,6 +37,7 @@ const demoLog = (action, cafe, detail) =>
 const adminLinks = () =>
   '<div class="stats">' +
   [
+    [Math.round(owedOpen() / 100), "التحصيل", "collect"],
     [shareDefaults().share_pct + "%", "الحصة", "share"],
     [adminData().log.length, "السجل", "adminlog"],
   ]
@@ -112,6 +113,7 @@ function logText(x) {
     const pct = (v) => (v == null ? "الافتراضية" : v + "%");
     return d.cafe_pct ? "نسبة دورك للسايبر " + pct(d.cafe_pct[0]) + " ← " + pct(d.cafe_pct[1]) : "نسبة دورك " + d.share_pct?.[0] + " ← " + d.share_pct?.[1] + "%";
   }
+  if (x.action === "settle") return (d.collected ? "حصّل " : "رجّع تحصيل ") + (d.day ?? "");
   if (x.action === "request") return "طلب " + escapeText(d.name ?? "") + " · " + (d.state === "approved" ? "اتقبل" : "اترفض");
   return "";
 }
@@ -133,5 +135,5 @@ function dropManager(c, member) {
   render(false);
 }
 function tenantScreens() {
-  return { tenant: tenantScreen, share: shareScreen, adminlog: adminLogScreen };
+  return { tenant: tenantScreen, share: shareScreen, adminlog: adminLogScreen, collect: collectScreen };
 }

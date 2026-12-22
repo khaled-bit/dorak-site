@@ -126,7 +126,7 @@ const ownerTabs = () => [
   ["owner", "layout-dashboard", "الرئيسية"],
   ["reservations", "calendar-check", "الحجوزات"],
   ["stations", "gamepad-2", "الأوض"],
-  ...(window.TOURNAMENTS ? [["manage", "trophy", "البطولات"]] : [["played", "swords", "الألعاب"]]),
+  ...(window.TOURNAMENTS ? [["manage", "trophy", "البطولات"]] : [["played", "swords", "الماتشات"]]),
   ["loyalty", "gift", "النقاط"],
 ];
 function ownerNav() {
@@ -225,7 +225,7 @@ function ownerScreens() {
         "reservations",
         "item",
       ) +
-      (TOURNAMENTS ? sec("البطولات", "إدارة", "manage") + tournament + to("نظّم بطولة " + I("plus"), "host") : sec("الألعاب") + to("سجّل لعبة " + I("plus"), "played")),
+      (TOURNAMENTS ? sec("البطولات", "إدارة", "manage") + tournament + to("نظّم بطولة " + I("plus"), "host") : sec("الماتشات") + to("سجّل ماتش " + I("plus"), "played")),
     reservations: () =>
       head("الاستقبال", "owner") +
       intro +
@@ -333,7 +333,7 @@ function leaderboard() {
             "</small><strong>" +
             a.points +
             "</strong>" +
-            (stat ? "<small>لعب " + a.played + "</small>" : "") +
+            (stat ? "<small>" + a.wins + " فوز من " + matchCount(a.played) + "</small>" : "") +
             "</div>"
         : "";
     })
@@ -378,7 +378,7 @@ function leaderboard() {
             scores.length +
             "</strong> · " +
             scores[mine].points +
-            (stat ? " فوز " : " نقطة ") +
+            " نقطة " +
             I("star") +
             "</div>"
           : "") +
@@ -397,7 +397,7 @@ function leaderboard() {
               (cafeTab ? cafeName(cf) : cities[a.city][0]) +
               "</small><b>" +
               a.points +
-              (stat ? " فوز · " + a.played + " لعبة" : "") +
+              (stat ? " نقطة · " + a.wins + " فوز من " + matchCount(a.played) : "") +
               "</b></div>",
           )
           .join(""))

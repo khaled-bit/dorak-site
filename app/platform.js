@@ -339,7 +339,7 @@ function nationalForm() {
     : Object.keys(venues).map(Number);
   return (
     sec("بطولة مصر جديدة") +
-    '<form class="panel" onsubmit="publishNational(event)"><label for="natTitle">اسم البطولة</label><input id="natTitle" required minlength="2" maxlength="40" placeholder="مثلًا: دوري دورك مصر"><label for="natGame">اللعبة</label><select id="natGame">' +
+    '<form class="panel" onsubmit="publishNational(event)"><label for="natTitle">اسم البطولة</label><input id="natTitle" required minlength="2" maxlength="40" placeholder="مثلًا: دوري دورك مصر"><label for="natGame">هتلعبوا إيه؟</label><select id="natGame">' +
     gameNames.map((g, i) => '<option value="' + i + '">' + g + "</option>").join("") +
     '</select><label for="natCafe">النهائي في</label><select id="natCafe">' +
     ids.map((c) => '<option value="' + c + '">' + (live() ? escapeText(cloudData.cafes[c].name) : cafeName(c)) + "</option>").join("") +

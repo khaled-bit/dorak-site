@@ -322,9 +322,9 @@ async function syncAction(action, route) {
       "same player": "اختار لاعبين مختلفين.",
       "bad name": "الاسم من 2 لـ 20 حرف.",
       "bad winner": "اختار الفايز.",
-      "bad game": "اختار اللعبة.",
+      "bad game": "اختار هتلعبوا إيه.",
       "too old": "عدّى عليها يومين، مينفعش تتمسح.",
-      "no game": "اللعبة دي مش موجودة.",
+      "no game": "الماتش ده مش موجود.",
       "match without score": "فيه ماتش من غير نتيجة.",
     };
     alert(known[err?.message] ?? "التغيير ما اتحفظش. جرّب تاني.");
@@ -414,7 +414,7 @@ function paymentScreen() {
     '</h1><div class="panel">' +
     row("السايبر", cafeName(cafe)) +
     row("المعاد", dayName + (live() ? "" : " يناير") + " · " + hour) +
-    row("اللعبة", gameName) +
+    row("البطولة في", gameName) +
     row("سعر الساعة", cupRate(e) + " جنيه") +
     row("المدة", hoursText(cupHours(e))) +
     '</div><div class="row"><h2>الإجمالي</h2><h2 class="on">' +

@@ -21912,6 +21912,7 @@ ${suffix}`;
   });
   var web = !Capacitor.isNativePlatform();
   var callback = web ? location.origin + location.pathname : "eg.dorak.app://auth/callback";
+  var cairoDay = (n) => new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date(Date.now() + n * 864e5));
   var optional = async (operation) => {
     const { data, error } = await operation;
     return error ? [] : data;
@@ -22092,13 +22093,14 @@ ${suffix}`;
         optional(api.from("cafe_requests").select("*").order("created", { ascending: false }))
       ]);
       const isAdmin = (await optional(api.from("platform_admins").select("member"))).length > 0;
-      const [adminManagers, adminLog, shareSettings, cafeShares, adminEarnings] = isAdmin ? await Promise.all([
+      const [adminManagers, adminLog, shareSettings, cafeShares, adminEarnings, adminBookings] = isAdmin ? await Promise.all([
         optional(api.rpc("admin_managers")),
         optional(api.from("admin_log").select("id,at,actor,action,cafe,detail").order("id", { ascending: false }).limit(100)),
         optional(api.from("platform_settings").select("*")),
         optional(api.from("cafe_share").select("*")),
-        optional(api.rpc("earnings"))
-      ]) : [[], [], [], [], []];
+        optional(api.rpc("earnings")),
+        optional(api.rpc("admin_bookings", { p_from: cairoDay(-30), p_to: cairoDay(4) }))
+      ]) : [[], [], [], [], [], []];
       const { data: auth } = await api.auth.getSession();
       const me = auth?.session?.user?.id;
       const recent = new Date(Date.now() - 14 * 864e5).toISOString();
@@ -22119,7 +22121,7 @@ ${suffix}`;
         if (info) ownShare[c] = info;
       }));
       const earnings = isAdmin ? adminEarnings : ownEarnings;
-      const data = { cafes, slots, bookings, cups, entries, scores, cafeScores, gameStats, cafeGames, review, feesInstalled, profiles, loyalty, rewards, points, redemptions, requests, ratings, visited, matches, games, managers, adminManagers, adminLog, shareSettings, cafeShares, earnings, ownShare };
+      const data = { cafes, slots, bookings, cups, entries, scores, cafeScores, gameStats, cafeGames, review, feesInstalled, profiles, loyalty, rewards, points, redemptions, requests, ratings, visited, matches, games, managers, adminManagers, adminLog, shareSettings, cafeShares, earnings, ownShare, adminBookings };
       setTimeout(() => window.dispatchEvent(new CustomEvent("dorak:data", { detail: { ...data, me } })));
       return data;
     },
@@ -22183,6 +22185,7 @@ ${suffix}`;
     dropManager: (cafe, member) => read(api.rpc("admin_drop_manager", { p_cafe: cafe, p_member: member })),
     logGame: (cafe, game, a, b, winner) => read(api.rpc("log_game", { p_cafe: cafe, p_game: game, p_a: a, p_b: b, p_winner: winner })),
     undoGame: (id) => read(api.rpc("undo_game", { p_id: id })),
+    collectDay: (cafe, day, on) => read(api.rpc("admin_collect", { p_cafe: cafe, p_day: day, p_on: on })),
     setShare: (pct, feePct, feeEgp) => read(api.rpc("admin_set_share", { p_pct: pct, p_fee_pct: feePct, p_fee_egp: feeEgp })),
     setCafeShare: (cafe, pct) => read(api.rpc("admin_cafe_share", { p_cafe: cafe, p_pct: pct })),
     setManager: (cafe, email, add) => read(api.rpc("admin_set_manager", { p_cafe: cafe, p_email: email, p_add: add })),

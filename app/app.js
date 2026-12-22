@@ -132,6 +132,8 @@ function render(reset = true) {
   page = location.hash.slice(1) || "launch";
   if (adminRoutes.includes(page) && !identity?.owner)
     page = identity ? "home" : "login";
+  // The sample accounts are for the prototype only: a build connected to the real backend never shows them.
+  if (page === "demo" && live()) page = "login";
   if (adminPages.includes(page) && !identity?.admin) page = identity ? "home" : "login";
   if (page === "join" && !identity) {
     returnTo = "join";
@@ -192,15 +194,8 @@ function render(reset = true) {
       sec("سايبرات قريبة", "شوف الكل", "cafes") +
       // The first two listed cafés; live IDs can have gaps (a suspended café is skipped).
       Object.keys(venues).slice(0, 2).map((i) => cafe(Number(i))).join("") +
-      sec("الموسم ده", "الترتيب", "ranks") +
-      to(
-        !identity || live() || identity.owner
-          ? "شوف ترتيب اللعيبة " + I("trophy")
-          : '<span class="avatar">ع</span><div class="grow"><h3>عمر · الخامس في القاهرة</h3><small>EA FC · 1,340 نقطة</small></div>' +
-              I("chevron-right"),
-        "ranks",
-        "item",
-      ),
+      sec(TOURNAMENTS ? "الموسم ده" : "مين متصدّر؟", "الترتيب", "ranks") +
+      to("شوف ترتيب اللعيبة " + I("trophy"), "ranks", "item"),
     cafes: () =>
       head("القاهرة", "home") +
       "<h1>اختار سايبر</h1>" +
@@ -215,7 +210,7 @@ function render(reset = true) {
     venue: () =>
       head("تفاصيل السايبر", origin) +
       photo(v).replace("<img", '<img class="photo"') +
-      `<div class="label">${hoursLine(v)}${distanceLabel(v) ? " · " + distanceLabel(v) + " كم" : ""}</div><h1 class="space compact">${name}</h1><p>${place}، القاهرة ${I("map-pin")}</p>${mapLink(v)}<div class="panel">${modes.map(([n, label, sub]) => row(label + " · " + sub, rate(v, n) + " جنيه / ساعة")).join("")}</div><h2>الألعاب المتاحة</h2><p class="sub">EA FC · Call of Duty · Tekken</p>` +
+      `<div class="label">${hoursLine(v)}${distanceLabel(v) ? " · " + distanceLabel(v) + " كم" : ""}</div><h1 class="space compact">${name}</h1><p>${place}، القاهرة ${I("map-pin")}</p>${mapLink(v)}<div class="panel">${modes.map(([n, label, sub]) => row(label + " · " + sub, rate(v, n) + " جنيه / ساعة")).join("")}</div><h2>هتلعب إيه هنا؟</h2><p class="sub">EA FC · Call of Duty · Tekken</p>` +
       (v === 0 || live()
         ? sec("الأوض دلوقتي · " + statusText()) +
           desk.rooms
@@ -395,7 +390,7 @@ function render(reset = true) {
     room: editRoom,
     host: () =>
       head("إدارة السايبر", "manage") +
-      '<div class="label">' + cafeName(assignedCafe()) + ' · المنظّم</div><h1 class="space">نظّم بطولة</h1><form onsubmit="saveDraft(event)"><label for="name">اسم البطولة</label><input id="name" required maxlength="30" value="تحدي الجمعة"><label for="game">اللعبة</label><select id="game"><option>EA FC</option><option>Call of Duty</option><option>Tekken</option></select><label for="start">المعاد</label><input id="start" required type="datetime-local" value="2027-01-22T19:00"><label for="reward">سعر الساعة بالجنيه</label><input id="reward" type="number" required min="1" max="4000" value="40"><label for="hrs">عدد الساعات</label><select id="hrs"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select><p class="note">32 لاعب · خروج المغلوب · دفع أونلاين</p><button class="cta">عاين البطولة ' +
+      '<div class="label">' + cafeName(assignedCafe()) + ' · المنظّم</div><h1 class="space">نظّم بطولة</h1><form onsubmit="saveDraft(event)"><label for="name">اسم البطولة</label><input id="name" required maxlength="30" value="تحدي الجمعة"><label for="game">هتلعبوا إيه؟</label><select id="game"><option>EA FC</option><option>Call of Duty</option><option>Tekken</option></select><label for="start">المعاد</label><input id="start" required type="datetime-local" value="2027-01-22T19:00"><label for="reward">سعر الساعة بالجنيه</label><input id="reward" type="number" required min="1" max="4000" value="40"><label for="hrs">عدد الساعات</label><select id="hrs"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select><p class="note">32 لاعب · خروج المغلوب · دفع أونلاين</p><button class="cta">عاين البطولة ' +
       I("arrow-right") +
       "</button></form>",
     draft: () =>
@@ -479,7 +474,7 @@ function render(reset = true) {
     ];
     document.querySelector("#draftTitle").textContent = n;
     document.querySelector("#draftInfo").innerHTML =
-      row("اللعبة", g) +
+      row("البطولة في", g) +
       row("البداية", t.replace("T", " · ")) +
       row("سعر الساعة", Number(r) + " جنيه") +
       row("المدة", hoursText(Number(h))) +
