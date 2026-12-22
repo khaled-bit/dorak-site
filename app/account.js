@@ -69,18 +69,11 @@ function accountScreens() {
     "<h1>" +
     (create ? "ابدأ مع دورك" : "نورت تاني!") +
     "</h1></div>" +
-    ["google", "apple"]
-      .map((provider, i) =>
-        btn(
-          '<img src="assets/' +
-            provider +
-            '.svg" alt="">' +
-            (i ? "الاستمرار باستخدام Apple" : "كمّل بحساب Google"),
-          "social('" + provider + "')",
-          "provider " + provider,
-        ),
-      )
-      .join("") +
+    btn(
+      '<img src="assets/google.svg" alt="">كمّل بحساب Google',
+      "social('google')",
+      "provider google",
+    ) +
     '<div class="or">أو بالإيميل</div><form onsubmit="emailLogin(event,' +
     create +
     ')"><label for="email">الإيميل</label><input dir="ltr" id="email" autocomplete="email" type="email" required placeholder="name@example.com"><label for="password">كلمة السر</label><input id="password" dir="ltr" type="password" autocomplete="' +
@@ -94,8 +87,7 @@ function accountScreens() {
       create ? "عندك حساب؟ ادخل" : "أول مرة؟ اعمل حساب",
       create ? "login" : "signup",
       "link wide mid",
-    ) +
-    to("جرّب بحساب تجريبي", "demo", "link wide mid muted");
+    );
   return {
     login: () => auth(false),
     signup: () => auth(true),
