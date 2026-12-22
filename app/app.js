@@ -180,7 +180,7 @@ function render(reset = true) {
       `<button class="launch wide" aria-label="دورك. دوس عشان تكمّل" onclick="openApp()"><span class="label arabic" lang="ar" dir="rtl">يلا نلعب</span><img src="brand-kit/logo-dark.svg" alt="Dorak دورك"><span class="label">الدور عليك</span></button>`,
     welcome: () =>
       logo +
-      '<div class="welcome"><img src="assets/strike.svg" alt=""></div><h1>مدينتك.<br><span class="on">دورك.</span></h1><p>احجز جهاز أو العب بطولة.</p>' +
+      '<div class="welcome"><img src="assets/strike.svg" alt=""></div><h1>احجز<br><span class="on">دورك.</span></h1><p>جهازك في أقرب سايبر، وترتيبك بين اللعيبة.</p>' +
       to("تسجيل الدخول " + I("arrow-right"), "login") +
       locateButton(
         "شوف السايبرات كضيف",
