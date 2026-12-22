@@ -1,0 +1,1284 @@
+.hero.floor {
+  background-color: #c0a0ff;
+  background-size: 47% auto;
+}
+.floor h1 {
+  font-size: 55px;
+}
+.floorGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0;
+}
+.station {
+  padding: 14px;
+  border-radius: 15px;
+  background: #252f1b;
+  color: var(--l);
+}
+.station h2 {
+  margin: 6px 0;
+  font-size: 23px;
+  color: white;
+}
+.station.offline {
+  background: var(--panel);
+  color: var(--o);
+}
+.station.busy {
+  background: #392f50;
+  color: #ddcaff;
+}
+button:disabled {
+  cursor: default;
+}
+#cityChoice {
+  font-size: 16px;
+}
+.floor {
+  padding: 15px 19px;
+}
+.floor h1 {
+  margin: 10px 0 4px;
+}
+.floor .pill {
+  margin-top: 10px;
+}
+.floor ~ .section {
+  margin: 14px 0 6px;
+}
+.floor ~ .panel {
+  margin: 8px 0;
+  padding: 14px;
+}
+.floor ~ .cta {
+  margin-top: 12px;
+}
+@font-face {
+  font-family: egy;
+  src: url(assets/regular.woff2);
+}
+@font-face {
+  font-family: egy;
+  src: url(assets/bold.woff2);
+  font-weight: 600 800;
+}
+@font-face {
+  font-family: egy;
+  src: url(assets/cairo.woff2);
+  font-weight: 900;
+}
+body {
+  font:
+    15px/1.55 egy,
+    dm,
+    sans-serif;
+}
+* {
+  letter-spacing: normal !important;
+}
+button,
+input,
+select,
+.item {
+  text-align: start;
+}
+button,
+.label,
+.tag {
+  font-family: egy, dm, sans-serif;
+}
+button {
+  font-weight: 700;
+}
+h1,
+h2,
+.big,
+.banner {
+  font:
+    900 36px/1.35 egy,
+    dm,
+    sans-serif;
+  text-transform: none;
+}
+h2 {
+  font-size: 22px;
+}
+h3 {
+  font-size: 16px;
+}
+.compact {
+  font-size: 29px;
+}
+.intro h1 {
+  font-size: 44px;
+  line-height: 1.25;
+}
+.hero {
+  isolation: isolate;
+  background-image: none;
+}
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(assets/strike.svg) right -19px center/57% auto no-repeat;
+  transform: scaleX(-1);
+}
+.hero h1 {
+  font-size: 34px;
+  line-height: 1.15;
+  margin: 14px 0;
+}
+.hero b {
+  font-size: 12px;
+}
+.hero .pill {
+  margin-top: 14px;
+}
+.hero.floor:before {
+  background-size: 44%;
+}
+.floor h1 {
+  font-size: 31px;
+}
+.hero .tag {
+  font-size: 12px;
+}
+.floor ~ .panel {
+  padding: 10px 14px;
+}
+.lucide-arrow-left,
+.lucide-arrow-right,
+.lucide-arrow-up-right,
+.lucide-chevron-right {
+  transform: scaleX(-1);
+}
+.section {
+  margin: 15px 0 6px;
+}
+.label,
+.tag {
+  font-size: 13px;
+}
+nav {
+  padding: 9px 12px max(11px, env(safe-area-inset-bottom));
+}
+nav button {
+  font-size: 12px;
+  gap: 3px;
+}
+.item img {
+  height: 69px;
+  width: 70px;
+}
+.item {
+  padding: 10px;
+  gap: 10px;
+}
+.item small {
+  font-size: 12px;
+}
+.choice,
+.cta {
+  text-align: center;
+  padding: 11px 4px;
+}
+.cta {
+  min-height: 51px;
+}
+.ticket .big,
+.code {
+  direction: ltr;
+}
+.code small {
+  direction: rtl;
+}
+.ticket .big {
+  font: 50px bc;
+}
+.row b {
+  text-align: end;
+}
+select,
+input {
+  padding: 10px 12px;
+  min-height: 46px;
+}
+label {
+  margin: 10px 0 5px;
+}
+#roomForm .row {
+  gap: 15px;
+}
+#roomForm .row > div {
+  min-width: 0;
+  flex: 1;
+}
+#roomForm .row > label {
+  min-width: 70px;
+}
+#roomForm .row select {
+  width: 70%;
+  min-height: 40px;
+  margin: 3px 0;
+  padding: 6px 10px;
+}
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  vertical-align: middle;
+  accent-color: #ceff46;
+}
+.roomPick {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.roomPick label {
+  font-size: 12px;
+}
+.roomPick select {
+  background: #14151b;
+  font-size: 14px;
+}
+main:has(.roomPick) .section {
+  margin: 7px 0 3px;
+}
+main:has(.roomPick) .choice {
+  padding: 8px 3px;
+}
+main:has(.roomPick) .panel {
+  padding: 12px;
+}
+main:has(.roomPick) .cta {
+  margin-top: 10px;
+}
+main:has(.photo) .photo {
+  height: 145px;
+}
+main:has(.photo) .panel {
+  margin: 10px 0;
+  padding: 12px;
+}
+main:has(.photo) .space {
+  margin: 4px 0;
+}
+main:has(.photo) .item {
+  padding: 5px 12px;
+  margin: 6px 0;
+}
+main:has(.photo) .item small {
+  display: inline;
+  margin-inline-start: 8px;
+}
+main:has(.photo) .item h3 {
+  display: inline;
+  font-size: 14px;
+}
+main:has(.photo) .item small.on {
+  display: none;
+}
+main:has(.photo) h2 {
+  font-size: 18px;
+}
+.podium {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  margin: 17px 0 10px;
+}
+.place {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  border-radius: 20px 20px 9px 9px;
+  background: #292b35;
+  padding: 10px 0;
+}
+.place .medal {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: #bd9afb;
+  color: #111;
+  border-radius: 50%;
+  font-weight: 900;
+}
+.p2 .medal {
+  background: var(--o);
+}
+.p0 {
+  background: var(--l);
+  color: #111216;
+  flex: 1.1;
+}
+.p0 small {
+  color: #303424;
+}
+.p0 .medal {
+  background: #111216;
+  color: var(--l);
+}
+.place strong {
+  font: 26px bc;
+}
+.myRank,
+.rankLine {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 14px;
+}
+.myRank {
+  background: #292f20;
+  border-radius: 14px;
+  color: var(--l);
+  font-size: 14px;
+  justify-content: center;
+  gap: 6px;
+}
+.rankLine {
+  border-bottom: 1px solid #34343c;
+}
+.rankLine b:first-child {
+  min-width: 24px;
+}
+.rankLine b:last-child {
+  min-width: 50px;
+  text-align: end;
+}
+@media (max-width: 365px) {
+  .hero h1 {
+    font-size: 30px;
+  }
+  .hero:before {
+    background-position: right -31px center;
+  }
+  .hero b {
+    font-size: 11px;
+  }
+  .item img {
+    width: 52px;
+  }
+  .choice {
+    font-size: 12px;
+  }
+  .item {
+    gap: 6px;
+  }
+  .roomPick {
+    grid-template-columns: 1fr;
+  }
+  .row h2 {
+    font-size: 18px;
+  }
+}
+.floor ~ .section {
+  margin: 7px 0 2px;
+}
+.floor ~ .panel .bar {
+  margin-top: 5px;
+}
+.floor ~ .cta {
+  margin-top: 6px;
+}
+.floor ~ .panel {
+  padding: 7px 14px;
+}
+main:has(.floor) .space {
+  margin: 9px 0;
+}
+main:has(#roomForm) header {
+  margin-bottom: 9px;
+}
+main:has(#roomForm) .note {
+  font-size: 12px;
+}
+main:has(.roomPick) .row {
+  flex-wrap: wrap;
+}
+input[type="datetime-local"] {
+  direction: ltr;
+  text-align: right;
+}
+#rankCity {
+  padding: 7px 14px;
+}
+.identity {
+  text-align: center;
+  margin: 18px 0 22px;
+}
+.identity h1 {
+  margin: 12px 0 10px;
+}
+.provider {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  color: #111;
+  width: 100%;
+  min-height: 52px;
+  border-radius: 14px;
+  margin: 10px 0;
+}
+.provider img {
+  width: 21px;
+  height: 21px;
+}
+.apple {
+  background: #030304;
+  color: white;
+  border: 1px solid #4a4a51;
+}
+.apple img {
+  filter: invert(1);
+}
+.or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #b7b7c0;
+  font-size: 13px;
+  margin-top: 18px;
+}
+.or:before,
+.or:after {
+  content: "";
+  height: 1px;
+  background: #34343a;
+  flex: 1;
+}
+.muted {
+  color: #b7b7c0;
+}
+header .brand {
+  max-width: 40%;
+}
+.avatar.photo { padding: 0; overflow: hidden; }
+.avatar.photo img { width: 100%; height: 100%; object-fit: cover; }
+.avatar.big { width: 88px; height: 88px; font-size: 32px; margin: 8px auto; }
+.profile { display: grid; gap: 10px; justify-items: center; margin-bottom: 12px; }
+.profile form { width: 100%; }
+.panel h3 .avatar { display: inline-grid; width: 28px; height: 28px; vertical-align: middle; font-size: 13px; }
+header .avatar {
+  width: 36px;
+  height: 36px;
+}
+header .pill {
+  padding: 9px;
+}
+#password,
+#email {
+  text-align: left;
+}
+.intro:has(#password) .link {
+  margin-top: 6px;
+}
+.intro:has(#password) p {
+  margin: 6px 0;
+}
+.intro:has(#password) .identity {
+  margin: 10px 0 14px;
+}
+@media (max-height: 795px) {
+  main:has(.floor) header {
+    margin-bottom: 6px;
+  }
+  main:has(.floor) h1.space {
+    font-size: 28px;
+    margin: 5px 0;
+  }
+  .floor h1 {
+    margin: 4px 0;
+  }
+  .hero.floor {
+    padding: 10px 16px;
+  }
+  .floor .pill {
+    margin-top: 4px;
+  }
+}
+.payState {
+  display: grid;
+  place-items: center;
+  background: var(--panel);
+  border-radius: 50%;
+  width: 110px;
+  height: 110px;
+  margin: 50px auto 26px;
+}
+.payState svg {
+  width: 52px;
+  height: 52px;
+}
+.billing label {
+  min-width: 0;
+  flex: 1;
+}
+.billing input {
+  margin-top: 7px;
+}
+#waitingNote {
+  text-align: center;
+}
+
+/* Barlow has no Arabic glyphs; the fallback font is taller and sits lower, so the
+   Latin line-height (0.9 to 0.98) made Arabic heading lines touch the text below. */
+html[lang^="ar"] :is(h1, h2, .big) {
+  font-family: bc, cairo, sans-serif;
+  line-height: 1.25;
+}
+html[lang^="ar"] .hero h1 {
+  line-height: 1.15;
+}
+/* Tournament cards: where it is played, and national (Egypt-wide) cups in the brand lime. */
+.event small {
+  display: block;
+}
+.event .where {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 3px 0 5px;
+  font-weight: 600;
+}
+.event .where svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.event.egypt {
+  background: var(--l);
+}
+/* Single or multi: two big choices with their own price. */
+.choices.modes .choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+  padding: 12px 8px;
+}
+.choices.modes .choice small {
+  font-size: 12px;
+  opacity: 0.85;
+}
+.event .grow > b {
+  display: block;
+  margin-top: 4px;
+}
+/* Platform admin, café points and rewards. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.stats .stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 6px;
+  margin: 0;
+}
+.stats .stat b {
+  font-size: 28px;
+}
+.stats .stat small {
+  font-size: 12px;
+  text-align: center;
+}
+.panel .row select {
+  width: auto;
+  min-width: 110px;
+  margin: 0;
+}
+.panel .row .cta {
+  flex: 1;
+}
+.tenant.off,
+.reward.off {
+  opacity: 0.6;
+}
+.reward .code {
+  font-family: ui-monospace, monospace;
+  letter-spacing: 1px;
+  color: var(--l);
+}
+.reward.ready {
+  border: 1px solid var(--l);
+}
+.reward small.muted {
+  opacity: 0.7;
+  white-space: nowrap;
+}
+.reward > svg {
+  flex: none;
+}
+/* Profile: grouped settings rows, like the account pages of the big apps. */
+.center { text-align: center; }
+.group { margin: 18px 0 6px; }
+.group h3 { font-size: 14px; opacity: 0.7; margin: 0 4px 6px; }
+.group .row-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 12px;
+  margin: 0;
+  border-radius: 0;
+  background: #1c1d22;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid #ffffff12;
+}
+.group .row-item:first-of-type { border-radius: 14px 14px 0 0; }
+.group .row-item:last-child { border-radius: 0 0 14px 14px; border-bottom: 0; }
+.group .row-item:only-of-type { border-radius: 14px; }
+.group .row-item small { opacity: 0.7; }
+.group .row-item > svg:last-child { opacity: 0.5; width: 18px; }
+.stats button.stat { color: inherit; border: 0; cursor: pointer; }
+.legal h3 { margin: 18px 0 4px; }
+.legal p { line-height: 1.7; }
+.mapLink { display: inline-flex; align-items: center; gap: 6px; margin: 6px 0; }
+.mapLink svg { width: 16px; height: 16px; }
+.nearby { display: flex; align-items: center; gap: 6px; }
+.nearby svg { width: 16px; height: 16px; }
+
+/* ===================================================================
+   Visual polish pass (DK-48). CSS only; loaded last so it wins.
+   Scale: spacing 4/8/12/16/20/24, radius 12 (controls) / 16 (cards),
+   touch targets at least 44 px, one surface colour per level.
+   =================================================================== */
+body {
+  --bg: #111216;
+  --panel: #1f2027;
+  --raise: #272832;
+  --field: #15161b;
+  --line: #ffffff14;
+  --line2: #ffffff24;
+  --mut: #b1b0bc;
+  --r: 16px;
+  --rs: 12px;
+}
+main {
+  background: var(--bg);
+}
+
+/* Type: Arabic needs air between lines; headings never touch the next line. */
+h1,
+h2,
+h3 {
+  overflow-wrap: anywhere;
+}
+html[lang^="ar"] h2 {
+  font-size: 21px;
+  line-height: 1.3;
+}
+h3 {
+  line-height: 1.4;
+  font-weight: 800;
+}
+p,
+small {
+  line-height: 1.6;
+}
+.sub {
+  margin-top: 6px;
+}
+.note {
+  font-size: 13px;
+  line-height: 1.65;
+}
+.label {
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+.section {
+  margin: 24px 0 10px;
+  gap: 12px;
+}
+.section h2 {
+  min-width: 0;
+}
+
+/* Top bar: centred title, 44 px back button. */
+header {
+  min-height: 44px;
+  height: auto;
+  gap: 12px;
+}
+header > b {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+header .circle {
+  width: 44px;
+  height: 44px;
+  background: var(--raise);
+  border: 1px solid var(--line);
+}
+header > span[style] {
+  width: 44px !important;
+  flex: none;
+}
+header .pill {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+}
+header .avatar {
+  width: 40px;
+  height: 40px;
+}
+
+/* Cards: one radius, a hairline edge and a soft drop shadow. */
+.panel,
+.item {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: 0 10px 24px -18px #000;
+}
+.panel {
+  margin: 12px 0;
+  padding: 16px;
+}
+.panel > h3:first-child {
+  margin-bottom: 4px;
+}
+.panel .row {
+  gap: 12px;
+  min-height: 28px;
+}
+.panel .row + .row {
+  border-top-color: var(--line);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.panel .row p {
+  min-width: 0;
+}
+.item {
+  margin: 10px 0;
+  padding: 12px;
+  gap: 12px;
+  min-height: 56px;
+}
+button.item:active,
+.row-item:active,
+.choice:active {
+  opacity: 1;
+  background: var(--raise);
+}
+.item h3 {
+  font-size: 16px;
+}
+.item small {
+  line-height: 1.5;
+}
+.item img {
+  border-radius: var(--rs);
+}
+/* Empty-state actions ("احجز جهاز", "دوّر على بطولة"): dashed, centred. */
+button.item:not(:has(.grow)):not(:has(img)) {
+  justify-content: center;
+  min-height: 64px;
+  background: transparent;
+  border: 1.5px dashed var(--line2);
+  box-shadow: none;
+  color: var(--l);
+}
+.empty {
+  padding: 32px 20px 24px;
+}
+.empty > .on svg {
+  width: 56px;
+  height: 56px;
+  padding: 14px;
+  border-radius: 50%;
+  background: #ceff461a;
+}
+.empty p {
+  margin: 8px 0 4px;
+}
+
+/* Tournament cards keep the orange; text stays dark for AA contrast. */
+.item.event {
+  background: #ff7956;
+  border-color: #0000;
+  box-shadow: 0 12px 24px -16px #ff714b88;
+}
+.event h3 {
+  color: #141414;
+}
+.event small,
+.event .where {
+  color: #2a1d18;
+}
+.item.event.egypt {
+  background: var(--l);
+  box-shadow: 0 12px 24px -16px #ceff4688;
+}
+
+/* Buttons: one primary style, 52 px tall, visible keyboard focus. */
+.cta {
+  min-height: 52px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 800;
+  gap: 8px;
+  box-shadow: 0 10px 22px -14px #ceff46b0;
+}
+.cta:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+}
+button:focus-visible,
+a:focus-visible,
+.choice:focus-visible {
+  outline: 3px solid #ad87ff;
+  outline-offset: 2px;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.link.wide {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+a.link {
+  color: var(--l);
+}
+.pill,
+.tag {
+  border-radius: 999px;
+}
+
+/* Choices (days, times, hours, single/multi). */
+.choices {
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+.choice {
+  min-height: 48px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--rs);
+  font-size: 14px;
+}
+.choice.chosen,
+.chosen {
+  border-color: var(--l);
+  background: #262f17;
+  color: var(--l);
+  box-shadow: inset 0 0 0 1px var(--l);
+}
+.choices.modes .choice {
+  min-height: 88px;
+  padding: 14px 8px;
+  gap: 4px;
+  justify-content: center;
+}
+.choices.modes .choice b {
+  font-size: 17px;
+}
+.choices.modes .choice small {
+  opacity: 1;
+  color: var(--mut);
+  line-height: 1.4;
+}
+.choices.modes .choice small:last-child {
+  color: inherit;
+  font-weight: 700;
+}
+
+/* Forms: visible fields on any surface, labels above, lime focus ring. */
+label {
+  margin: 16px 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #e9e8f0;
+  line-height: 1.4;
+}
+.panel > label:first-child,
+.panel > h3 + .sub + label {
+  margin-top: 0;
+}
+input,
+select {
+  min-height: 48px;
+  padding: 11px 14px;
+  background: var(--field);
+  border: 1px solid #3a3b46;
+  border-radius: var(--rs);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+input::placeholder {
+  color: #8f8e9b;
+}
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--l);
+  box-shadow: 0 0 0 3px #ceff462e;
+}
+input[type="checkbox"] {
+  border: 0;
+  box-shadow: none;
+}
+form .cta,
+.panel .cta {
+  margin-top: 20px;
+}
+.panel .row select {
+  min-height: 40px;
+  padding: 6px 12px;
+}
+
+/* Profile: grouped rows with icon tiles, like big apps' account pages. */
+.group {
+  margin: 22px 0 8px;
+}
+.group h3 {
+  font-size: 13px;
+  font-weight: 800;
+  opacity: 1;
+  color: var(--mut);
+  margin: 0 6px 8px;
+}
+.group .row-item {
+  min-height: 56px;
+  padding: 10px 14px;
+  gap: 12px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.group .row-item > svg:first-child {
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  border-radius: 10px;
+  background: #ffffff0d;
+  color: var(--l);
+}
+.group .row-item > svg:last-child {
+  opacity: 1;
+  color: #7d7c88;
+  width: 18px;
+}
+.group .row-item small {
+  opacity: 1;
+  color: var(--mut);
+}
+.group > .link {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  min-height: 52px;
+  margin: 0 0 8px;
+  border-radius: 14px;
+}
+.group > .link.orange {
+  background: #ff714b14;
+  border: 1px solid #ff714b40;
+}
+.group > .link.muted {
+  font-size: 13px;
+  font-weight: 700;
+}
+.profile .avatar.big {
+  width: 96px;
+  height: 96px;
+  font-size: 36px;
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px #c0a0ff55;
+}
+
+/* Stat tiles (account and platform). */
+.stats {
+  gap: 10px;
+  margin: 16px 0 4px;
+}
+.stats .stat {
+  min-height: 88px;
+  justify-content: center;
+  padding: 14px 6px;
+  gap: 4px;
+  border-radius: var(--r);
+}
+.stats .stat b {
+  font: 30px/1.1 bc, cairo, sans-serif;
+}
+.stats .stat small {
+  color: var(--mut);
+  line-height: 1.35;
+}
+
+/* Rewards: icon tile, cost in muted text, codes as a dashed ticket stub. */
+.item.reward {
+  align-items: center;
+}
+.reward > svg:first-child {
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border-radius: 12px;
+  background: #ceff461a;
+  color: var(--l);
+}
+.reward h3 {
+  font-size: 15px;
+}
+.reward .link {
+  padding: 0 14px;
+  border-radius: 10px;
+  background: #ceff461a;
+}
+.reward small.muted {
+  opacity: 1;
+  color: var(--mut);
+}
+.reward.ready {
+  border-color: #ceff4699;
+  background: linear-gradient(90deg, #ceff460d, #ceff461f);
+}
+.reward .code {
+  padding: 6px 10px;
+  border: 1.5px dashed #ceff4680;
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.tenant.off,
+.reward.off {
+  opacity: 0.65;
+}
+
+/* Platform admin cards. */
+.tenant > .row:first-child h3,
+.request h3 {
+  font-size: 17px;
+}
+.tag.on {
+  background: #ceff461f;
+  color: var(--l);
+}
+.tag.orange {
+  background: #ff714b1f;
+  color: var(--o);
+}
+.tenant > .row:last-child {
+  gap: 10px;
+}
+.tenant > .row:last-child .link {
+  flex: 1;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: var(--rs);
+  background: #ffffff0a;
+  border: 1px solid var(--line);
+}
+.tenant > .row:last-child .link.orange {
+  background: #ff714b14;
+  border-color: #ff714b40;
+}
+.request .row {
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 16px;
+}
+.request .row > * {
+  margin-top: 0;
+}
+.request .row .link {
+  justify-content: center;
+  min-width: 96px;
+  border-radius: 14px;
+  border: 1px solid #ff714b66;
+}
+
+/* Map link and nearby sort. */
+.mapLink {
+  margin: 4px 0 6px;
+}
+.mapLink svg,
+.nearby svg {
+  width: 18px;
+  height: 18px;
+}
+.nearby {
+  min-height: 44px;
+}
+
+/* Venue screen: room rows were squeezed to 5 px padding; give them a row height. */
+main:has(.photo) .item {
+  min-height: 48px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+main:has(.photo) .item h3 {
+  font-size: 15px;
+}
+main:has(.photo) .panel {
+  padding: 14px 16px;
+}
+.photo {
+  border-radius: 20px;
+  box-shadow: 0 16px 30px -22px #000;
+}
+
+/* Bottom bar: translucent, 48 px targets, active tab marked by a lime bar. */
+nav {
+  background: #17181dee;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+nav button {
+  position: relative;
+  min-height: 52px;
+  align-content: center;
+  color: #9d9ca8;
+}
+nav button.on {
+  color: var(--l);
+}
+nav button.on:before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 28px;
+  height: 3px;
+  margin-left: -14px;
+  border-radius: 0 0 3px 3px;
+  background: var(--l);
+}
+
+/* Rankings and tickets. */
+.rankLine {
+  min-height: 48px;
+  border-bottom-color: var(--line);
+}
+.myRank {
+  border: 1px solid #ceff4640;
+}
+.ticket {
+  border-radius: 20px;
+  box-shadow: 0 18px 34px -22px #000;
+}
+
+/* Sign-in buttons. */
+.provider {
+  font-weight: 800;
+  border-radius: 14px;
+}
+.or {
+  margin: 20px 0 4px;
+}
+/* Venue prices stay on one line ("80 جنيه / ساعة"); the label beside it wraps instead. */
+main:has(.photo) .panel .row b {
+  white-space: nowrap;
+}
+
+/* Café hours (DK-49): start-hour chips, owner week form, dashboard card. */
+.choices.hours .choice {
+  min-width: 0;
+  flex: 0 0 calc(25% - 6px);
+  padding: 0 4px;
+}
+.week .day {
+  display: grid;
+  grid-template-columns: 1fr 16px 1fr;
+  gap: 6px 8px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.week .day label {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  white-space: nowrap;
+}
+.week .day input[type="checkbox"] {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  accent-color: var(--l);
+}
+.week .day:has(input:not(:checked)) select {
+  opacity: 0.4;
+}
+.panel.open > .row:last-child {
+  gap: 8px;
+  justify-content: space-between;
+}
+.week .day select {
+  min-width: 0;
+  padding-inline: 8px 26px;
+  font-size: 14px;
+}
+.week .day span {
+  text-align: center;
+}
+
+/* Ratings (DK-47): star row on Tickets, sort chips on the cafés list. */
+.rate .stars {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  direction: ltr;
+}
+.rate .star {
+  min-width: 48px;
+  min-height: 48px;
+  font-size: 26px;
+  color: var(--l);
+  background: var(--field, #15161b);
+  border: 1px solid var(--line, #2c2d36);
+  border-radius: var(--rs, 12px);
+}
+.rate .star:hover ~ .star {
+  color: var(--mut);
+}
+.choices.sort .choice {
+  min-width: 0;
+  flex: 1;
+}
+/* Results editor (019): score boxes stay inside the card. */
+.match form.row{gap:8px;align-items:center}
+.match form.row input{flex:0 0 64px;width:64px;min-width:0;text-align:center}
+.match form.row button{flex:1;min-width:0;white-space:normal}
+.match>.row{gap:8px}
+.match>.row h3{flex:1;min-width:0;overflow-wrap:anywhere}

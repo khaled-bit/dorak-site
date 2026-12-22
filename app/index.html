@@ -1,0 +1,542 @@
+<!doctype html>
+<html data-mobile lang="ar-EG" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Dorak | دورك</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#111216" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="دورك" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="icon" href="icons/icon-192.png" />
+    <style>
+      @font-face {
+        font-family: dm;
+        src: url(assets/body.woff2);
+      }
+      @font-face {
+        font-family: bc;
+        src: url(assets/title.woff2);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #292932;
+        color: #faf9f6;
+        font: 15px dm;
+        --l: #ceff46;
+        --o: #ff714b;
+        --mut: #acabb7;
+        --panel: #22232a;
+      }
+      main {
+        margin: auto;
+        max-width: 450px;
+        min-height: 100dvh;
+        background: #111216;
+        padding: 18px 19px 102px;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+        text-align: left;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:active {
+        opacity: 0.72;
+      }
+      button:focus-visible {
+        outline: 3px solid #ad87ff;
+      }
+      svg {
+        width: 20px;
+        height: 20px;
+        vertical-align: middle;
+        flex: none;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2,
+      .logo,
+      .big {
+        font: normal 46px/0.98 bc;
+        text-transform: uppercase;
+      }
+      h2 {
+        font-size: 28px;
+      }
+      h3 {
+        font-size: 17px;
+        letter-spacing: -0.5px;
+      }
+      p,
+      small {
+        color: var(--mut);
+        line-height: 1.5;
+      }
+      small {
+        font-size: 13px;
+      }
+      b {
+        font-weight: 750;
+      }
+      .row,
+      header,
+      nav,
+      .mid,
+      .pill,
+      .cta,
+      .item,
+      .tag {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      header,
+      .row,
+      nav {
+        justify-content: space-between;
+      }
+      header {
+        height: 44px;
+        margin-bottom: 20px;
+      }
+      .logo {
+        font-size: 33px;
+        letter-spacing: -1px;
+        color: var(--l);
+      }
+      .logo:before {
+        content: "//";
+        margin-right: 6px;
+        color: var(--o);
+        letter-spacing: -3px;
+      }
+      .mid {
+        justify-content: center;
+      }
+      .circle,
+      .avatar {
+        height: 42px;
+        width: 42px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--panel);
+        font-weight: 850;
+      }
+      .avatar {
+        background: #c0a0ff;
+        color: #16141d;
+      }
+      .label,
+      .tag {
+        font: bold 11px dm;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+      }
+      .label,
+      .link {
+        color: var(--l);
+      }
+      .link {
+        font-weight: 700;
+        font-size: 14px;
+        min-height: 38px;
+      }
+      .hero {
+        display: block;
+        position: relative;
+        width: 100%;
+        background: var(--l) url(assets/strike.svg) right -24px center/58% auto
+          no-repeat;
+        color: #101214;
+        padding: 19px;
+        border-radius: 21px;
+        overflow: hidden;
+      }
+      .hero h1 {
+        font-size: clamp(39px, 12vw, 52px);
+        line-height: 0.9;
+        margin: 17px 0 10px;
+      }
+      .tag,
+      .pill {
+        border-radius: 40px;
+        width: fit-content;
+        padding: 6px 10px;
+        background: #141519;
+        color: white;
+        gap: 6px;
+      }
+      .tag svg,
+      .link svg,
+      small svg,
+      .pill svg {
+        width: 15px;
+        height: 15px;
+      }
+      .pill {
+        font-size: 13px;
+        font-weight: 700;
+        background: var(--panel);
+        padding: 10px 13px;
+      }
+      .hero .pill {
+        margin-top: 19px;
+        background: #111216;
+      }
+      .hero b {
+        font-size: 13px;
+      }
+      .section {
+        margin: 21px 0 11px;
+      }
+      .item,
+      .panel,
+      .choice,
+      input,
+      select {
+        background: var(--panel);
+        border-radius: 16px;
+        padding: 15px;
+        width: 100%;
+      }
+      .item {
+        margin: 10px 0;
+        text-align: left;
+        gap: 13px;
+        padding: 11px;
+      }
+      .item img {
+        width: 77px;
+        height: 74px;
+        object-fit: cover;
+        border-radius: 11px;
+      }
+      .grow {
+        flex: 1;
+      }
+      .item small {
+        display: block;
+        margin: 3px 0;
+      }
+      .price {
+        font-size: 13px;
+        color: var(--l);
+        font-weight: 750;
+      }
+      .panel {
+        margin: 15px 0;
+        padding: 18px;
+      }
+      .panel .row + .row {
+        border-top: 1px solid #383840;
+        margin-top: 14px;
+        padding-top: 14px;
+      }
+      nav {
+        position: fixed;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: 450px;
+        width: 100%;
+        background: #191a20;
+        border-top: 1px solid #303037;
+        padding: 12px 20px max(15px, env(safe-area-inset-bottom));
+        z-index: 3;
+      }
+      nav button {
+        display: grid;
+        justify-items: center;
+        gap: 5px;
+        font-size: 11px;
+        color: var(--mut);
+        font-weight: 700;
+        width: 20%;
+      }
+      nav svg {
+        height: 22px;
+        width: 22px;
+      }
+      .on {
+        color: var(--l);
+      }
+      .cta {
+        background: var(--l);
+        color: #101214;
+        justify-content: center;
+        font-weight: 800;
+        border-radius: 14px;
+        padding: 16px;
+        margin-top: 18px;
+        width: 100%;
+      }
+      .choices {
+        display: flex;
+        gap: 8px;
+        margin: 10px 0;
+        flex-wrap: wrap;
+      }
+      .choice {
+        flex: 1;
+        min-width: 26%;
+        font-size: 14px;
+        text-align: center;
+        padding: 14px 5px;
+        font-weight: 700;
+        border: 1px solid transparent;
+        border-radius: 12px;
+      }
+      .chosen {
+        border-color: var(--l);
+        background: #292f20;
+        color: var(--l);
+      }
+      .photo {
+        width: 100%;
+        height: 205px;
+        object-fit: cover;
+        border-radius: 19px;
+        margin-bottom: 18px;
+      }
+      .space {
+        margin: 16px 0;
+      }
+      .orange {
+        color: var(--o);
+      }
+      .ticket {
+        text-align: center;
+        background: #f5f2e7;
+        color: #111;
+        padding: 25px 19px;
+        border-radius: 19px;
+        margin-top: 22px;
+      }
+      .ticket p,
+      .ticket small {
+        color: #56525a;
+      }
+      .ticket .big {
+        font-size: 56px;
+        margin: 10px 0;
+      }
+      .code {
+        border-top: 2px dashed #aaa;
+        margin: 22px 0 0;
+        padding-top: 20px;
+      }
+      .ticket svg {
+        width: 40px;
+        height: 40px;
+      }
+      .bar {
+        height: 7px;
+        background: #484850;
+        border-radius: 8px;
+        overflow: hidden;
+        margin-top: 12px;
+      }
+      .bar div {
+        background: var(--l);
+        height: 100%;
+      }
+      .rank {
+        width: 24px;
+        text-align: center;
+      }
+      .you {
+        box-shadow: inset 0 0 0 1px var(--l);
+      }
+      label {
+        display: block;
+        margin: 17px 0 8px;
+        font-weight: 700;
+      }
+      .note {
+        font-size: 14px;
+        margin: 14px 0;
+      }
+      .sub {
+        margin-top: 6px;
+      }
+      .event {
+        background: #ff7956;
+        color: #141414;
+      }
+      .event img {
+        width: 90px;
+        height: 90px;
+      }
+      .event small {
+        color: #211e1e;
+      }
+      .wide {
+        width: 100%;
+      }
+      .compact {
+        font-size: 36px;
+      }
+      .choices:has(> :nth-child(4)) .choice {
+        min-width: 45%;
+      }
+      input {
+        color-scheme: dark;
+      }
+      h1 {
+        overflow-wrap: anywhere;
+      }
+    </style>
+    <style>
+      .brand {
+        width: 149px;
+      }
+      .launch {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        height: 100dvh;
+        min-height: 560px;
+        padding: 50px 20px;
+        background:
+          radial-gradient(ellipse at center, #2a311e, transparent 65%), #101115;
+      }
+      .launch img {
+        width: 88%;
+      }
+      .launch .label {
+        letter-spacing: 4px;
+      }
+      .welcome {
+        background: var(--l);
+        height: 40dvh;
+        min-height: 220px;
+        overflow: hidden;
+        border-radius: 22px;
+        text-align: center;
+        margin: 22px 0;
+      }
+      .welcome img {
+        height: 100%;
+      }
+      .intro {
+        padding-bottom: 30px;
+      }
+      .intro h1 {
+        font-size: clamp(48px, 15vw, 66px);
+      }
+      .intro p {
+        margin: 16px 0;
+      }
+      .intro .cta {
+        margin-top: 24px;
+      }
+      .banner {
+        font: normal 24px bc;
+        color: var(--l);
+      }
+      .empty {
+        text-align: center;
+        padding: 28px 12px;
+      }
+      .choices:has(> :nth-child(4)) .choice {
+        min-width: 45%;
+      }
+      input {
+        color-scheme: dark;
+      }
+      h1 {
+        overflow-wrap: anywhere;
+      }
+    </style>
+    <style>
+      @font-face {
+        font-family: cairo;
+        src: url(assets/cairo.woff2);
+      }
+      .launch .arabic {
+        font: 21px/1.3 cairo;
+        letter-spacing: normal;
+      }
+      body {
+        background: #111216;
+        -webkit-text-size-adjust: 100%;
+      }
+      button {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html[data-mobile] main:not(.launchWrap) {
+        padding-top: calc(18px + env(safe-area-inset-top));
+        padding-bottom: calc(102px + env(safe-area-inset-bottom));
+      }
+      html[data-mobile] .launch {
+        padding-top: calc(50px + env(safe-area-inset-top));
+        padding-bottom: calc(50px + env(safe-area-inset-bottom));
+      }
+      input,
+      select {
+        min-width: 0;
+        font-size: 16px;
+        color-scheme: dark;
+      }
+      @media (max-width: 355px) {
+        .hero {
+          background-position: right -34px center;
+        }
+        .hero b {
+          font-size: 12px;
+        }
+        .brand {
+          width: 126px;
+        }
+        .row {
+          gap: 5px;
+        }
+        .panel,
+        .ticket {
+          padding: 14px;
+        }
+        .row b {
+          text-align: right;
+        }
+        .item img {
+          width: 60px;
+        }
+        .choice {
+          font-size: 13px;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="features.css" />
+  </head>
+  <body>
+    <main></main>
+    <script src="assets/lucide.min.js"></script>
+    <script>window.TOURNAMENTS = localStorage.getItem("dorak.tournaments") === "1"; /* tournaments are hidden for now; set dorak.tournaments=1 to show them */</script>
+    <script src="inventory.js"></script><script src="features.js"></script>
+    <script src="account.js"></script><script src="platform.js"></script><script src="profile.js"></script><script src="hours.js"></script><script src="results.js"></script><script src="share.js"></script><script src="played.js"></script><script src="tenants.js"></script><script src="ratings.js"></script><script src="native.js"></script><script src="app.js"></script>
+  <script>if ("serviceWorker" in navigator && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script></body>
+</html>
