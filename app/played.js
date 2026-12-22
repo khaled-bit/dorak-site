@@ -2,6 +2,40 @@
 // wins and games played. Tournament points are separate and stay hidden while TOURNAMENTS is off.
 const demoStatRows = [],
   demoGames = [];
+const monthNames = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+// Today's month in Cairo, as [year, month 1 to 12].
+function cairoMonth(offset = 0) {
+  const t = Object.fromEntries(
+    new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit" }).formatToParts(new Date()).map((x) => [x.type, x.value]),
+  );
+  const d = new Date(Date.UTC(Number(t.year), Number(t.month) - 1 + offset, 1));
+  return [d.getUTCFullYear(), d.getUTCMonth() + 1];
+}
+const periodKey = ([y, m]) => y + "-" + String(m).padStart(2, "0") + "-01";
+// Board period: a month of a year, a whole year (month 0), or all time (year 0). Defaults to this month.
+let rankYear = null,
+  rankMonth = null;
+const rankPeriod = () => [rankYear ?? cairoMonth()[0], rankYear === 0 ? 0 : (rankMonth ?? cairoMonth()[1])];
+function periodLabel() {
+  const [y, m] = rankPeriod();
+  return y === 0 ? "كل الوقت" : m === 0 ? "سنة " + y : monthNames[m - 1] + " " + y;
+}
+function periodFilter() {
+  const [y, m] = rankPeriod(),
+    years = [...new Set([cairoMonth()[0], ...statRows().map((x) => Number(String(x.period).slice(0, 4)))])].sort((a, b) => b - a);
+  return (
+    '<div class="period"><select id="rankYear" aria-label="السنة" onchange="rankYear=Number(this.value);render(false)">' +
+    years.map((v) => '<option value="' + v + '"' + (v === y ? " selected" : "") + ">" + v + "</option>").join("") +
+    '<option value="0"' + (y === 0 ? " selected" : "") + ">كل الوقت</option></select>" +
+    (y === 0
+      ? ""
+      : '<select id="rankMonth" aria-label="الشهر" onchange="rankMonth=Number(this.value);render(false)"><option value="0"' +
+        (m === 0 ? " selected" : "") + ">كل الشهور</option>" +
+        monthNames.map((n, i) => '<option value="' + (i + 1) + '"' + (i + 1 === m ? " selected" : "") + ">" + n + "</option>").join("") +
+        "</select>") +
+    "</div>"
+  );
+}
 [
   ["زياد", "نور", "يوسف", "مريم", "عمر", "سلمى", "علي"],
   ["ملك", "حازم", "تقى", "مروان", "هنا", "أحمد", "منة"],
@@ -9,7 +43,14 @@ const demoStatRows = [],
 ].forEach((names, cafe) =>
   names.forEach((handle, i) =>
     [0, 1, 2].forEach((game) =>
-      demoStatRows.push({ handle, cafe, game, played: 40 - i * 3 - game * 2, wins: 28 - i * 4 - game }),
+      // This month, the last two months, and the same month a year ago, so the filter has something to filter.
+      [[0, 1], [-1, 0.8], [-2, 0.6], [-12, 0.9]].forEach(([back, k]) =>
+        demoStatRows.push({
+          handle, cafe, game, period: periodKey(cairoMonth(back)),
+          played: Math.round((40 - i * 3 - game * 2) * k),
+          wins: Math.round((28 - i * 4 - game) * k * (back === -12 ? 0.6 + i / 10 : 1)),
+        }),
+      ),
     ),
   ),
 );
@@ -21,6 +62,10 @@ function statScores(cf, cafeTab, c) {
   for (const x of statRows()) {
     if (x.game !== game || !(x.played > 0)) continue;
     if (cafeTab ? x.cafe !== cf : national !== 2 && cityOfCafe(x.cafe) !== c) continue;
+    const [y, m] = rankPeriod(),
+      per = String(x.period ?? "");
+    if (y && per.slice(0, 4) !== String(y)) continue;
+    if (y && m && Number(per.slice(5, 7)) !== m) continue;
     const o = by.get(x.handle) ?? { name: escapeText(x.handle), city: cityOfCafe(x.cafe), points: 0, played: 0 };
     o.points += x.wins;
     o.played += x.played;
@@ -56,8 +101,9 @@ function playedScreen() {
   );
 }
 function bumpDemo(handle, cafe, g, won, step) {
-  let r = demoStatRows.find((x) => x.handle === handle && x.cafe === cafe && x.game === g);
-  if (!r) demoStatRows.push((r = { handle, cafe, game: g, played: 0, wins: 0 }));
+  const period = periodKey(cairoMonth());
+  let r = demoStatRows.find((x) => x.handle === handle && x.cafe === cafe && x.game === g && x.period === period);
+  if (!r) demoStatRows.push((r = { handle, cafe, game: g, period, played: 0, wins: 0 }));
   r.played += step;
   r.wins += won ? step : 0;
 }

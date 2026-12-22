@@ -1282,3 +1282,13 @@ main:has(.photo) .panel .row b {
 .match form.row button{flex:1;min-width:0;white-space:normal}
 .match>.row{gap:8px}
 .match>.row h3{flex:1;min-width:0;overflow-wrap:anywhere}
+
+.period {
+  display: flex;
+  gap: 10px;
+  margin: 12px 0;
+}
+.period select {
+  flex: 1;
+  margin: 0;
+}

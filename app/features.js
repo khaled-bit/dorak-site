@@ -122,7 +122,7 @@ function localFeed() {
   );
 }
 let desk = { rooms: initialRooms(), visits: {}, cupOpen: true };
-const tabs = [
+const ownerTabs = () => [
   ["owner", "layout-dashboard", "الرئيسية"],
   ["reservations", "calendar-check", "الحجوزات"],
   ["stations", "gamepad-2", "الأوض"],
@@ -132,7 +132,7 @@ const tabs = [
 function ownerNav() {
   return (
     "<nav>" +
-    tabs
+    ownerTabs()
       .map(([p, icon, name]) =>
         to(
           I(icon) + name,
@@ -339,7 +339,7 @@ function leaderboard() {
     })
     .join("");
   return (
-    head("موسم يناير", "home") +
+    head(stat ? periodLabel() : "موسم يناير", "home") +
     '<div class="row"><h1 class="compact">ترتيب اللعيبة</h1><span class="on">' +
     I("trophy") +
     "</span></div>" +
@@ -365,6 +365,7 @@ function leaderboard() {
           .join("") +
         "</select>") +
     choices(games, game, "game") +
+    (stat ? periodFilter() : "") +
     (!scores.length
       ? '<div class="panel"><h2>لسه مفيش نتائج</h2></div>'
       : '<div class="podium">' +

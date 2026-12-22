@@ -1395,3 +1395,30 @@ figure {
     transform: none;
   }
 }
+
+/* Link to the web app */
+.btn-app {
+  background: var(--lime);
+  color: var(--pitch);
+}
+.top-app {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 16px;
+}
+.top-bar .top-app {
+  margin-inline-start: auto;
+}
+.hero-actions {
+  margin: 22px 0 0;
+}
+@media (hover: hover) {
+  .btn-app:hover {
+    background: #d6ff4a;
+  }
+}
+@media (max-width: 520px) {
+  .top-cta {
+    display: none;
+  }
+}
